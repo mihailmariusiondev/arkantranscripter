@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.db
+*.db-*
+*.egg-info/
+.env
+.env.*
+*.log
+*.ogg
+*.wav
+*.mp4
+*.aac
+*.m4a
+*.mp3
+*.har
+.coverage*

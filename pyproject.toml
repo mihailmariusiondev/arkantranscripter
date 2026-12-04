@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arkantranscripter"
+version = "0.1.0"
+description = "Telegram audio and video transcription with durable delivery."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.12"
+dependencies = [
+    "python-telegram-bot>=22.7",
+    "pysilero-vad>=3.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.9.0",
+    "mypy>=2.1",
+]
+
+[project.scripts]
+arkantranscripter = "arkantranscripter.main:main"
+
+[tool.setuptools.packages.find]
+include = ["arkantranscripter*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+    "A", "ANN", "ARG", "ASYNC", "B", "BLE", "C4", "C901", "DTZ", "E", "EM",
+    "ERA", "EXE", "F", "FA", "FBT", "FLY", "FURB", "G", "I", "ICN", "ISC",
+    "LOG", "N", "PD", "PERF", "PGH", "PIE", "PL", "PT", "PTH", "PYI", "RET",
+    "RSE", "RUF", "S", "SIM", "SLF", "SLOT", "T10", "T20", "TC", "TRY", "UP",
+    "W", "YTT",
+]
+ignore = [
+    # Formatter-owned layout; assert-backed local checks; subprocess owners validate inputs.
+    "E501",
+    "S101",
+    "S603",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"arkantranscripter/support.py" = ["PLC0415"]
+"tests/*.py" = ["PT009", "PT027"] # Standard-library unittest assertions.
+
+[tool.ruff.lint.isort]
+known-first-party = ["arkantranscripter"]
+force-sort-within-sections = true
+
+[tool.ruff.lint.pylint]
+allow-magic-value-types = ["int"]
+max-args = 8
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+explicit_package_bases = true
+warn_unreachable = true

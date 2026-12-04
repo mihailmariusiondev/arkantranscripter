@@ -1,0 +1,19 @@
+[Unit]
+Description=ArkanTranscripter durable Telegram bot
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+UMask=0077
+EnvironmentFile=%h/.config/arkantranscripter/environment
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/.local/bin/arkantranscripter
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target
